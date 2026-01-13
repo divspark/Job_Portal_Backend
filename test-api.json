@@ -1,0 +1,8 @@
+{
+  "firstName": "John",
+  "lastName": "Smith", 
+  "email": "john.trainer@example.com",
+  "password": "trainer123",
+  "phoneNumber": "+1234567890",
+  "profileImage": "https://example.com/profile.jpg"
+}

@@ -1,0 +1,26 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const Profile_1 = __importDefault(require("./Profile"));
+const JobSeeker_1 = __importDefault(require("../../Controller/JobSeeker"));
+const SectorSpecialization_1 = __importDefault(require("../../Controller/SuperAdmin/SectorSpecialization"));
+const JobController_1 = __importDefault(require("../../Controller/Recruiter/JobController"));
+const TrainingController_1 = __importDefault(require("../../Controller/Recruiter/TrainingController"));
+const DashboardController_1 = __importDefault(require("../../Controller/Recruiter/DashboardController"));
+const RecruiterRouter = (0, express_1.Router)();
+RecruiterRouter.use('/profile', Profile_1.default);
+RecruiterRouter.post('/jobseeker', JobSeeker_1.default.CreateJobSeekerProfile);
+RecruiterRouter.get('/jobseeker', JobSeeker_1.default.getAllJobSeekers);
+RecruiterRouter.get('/jobseeker/my-candidates', JobSeeker_1.default.getRecruiterJobSeekers);
+RecruiterRouter.get('/jobseeker/:id', JobSeeker_1.default.getJobSeekerProfile);
+RecruiterRouter.put('/jobseeker/:id', JobSeeker_1.default.updateJobSeekerProfile);
+RecruiterRouter.get('/dashboard', DashboardController_1.default.getDashboardOverview);
+RecruiterRouter.get('/sector-specialization', SectorSpecialization_1.default.getAll);
+RecruiterRouter.get('/job', JobController_1.default.GetJobs);
+RecruiterRouter.get('/job/:id', JobController_1.default.GetJob);
+RecruiterRouter.get('/training', TrainingController_1.default.GetActiveTrainings);
+RecruiterRouter.get('/training/:id', TrainingController_1.default.GetPublicTraining);
+exports.default = RecruiterRouter;
